@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haldiram's Employee QR Profile</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:25px 12px;
+  font-family:Arial,sans-serif;
+  background:#f3f0e9;
+  color:#292321;
+}
+.container{max-width:850px;margin:auto}
+h1{text-align:center;color:#a71920}
+.panel{
+  background:white;padding:22px;border-radius:14px;
+  box-shadow:0 5px 20px #0001;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.full{grid-column:1/-1}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+input,textarea{
+  width:100%;padding:12px;border:1px solid #ccc;
+  border-radius:7px;font-size:14px;
+}
+textarea{min-height:65px}
+button{
+  margin-top:18px;padding:13px 20px;
+  background:#a71920;color:white;border:0;
+  border-radius:7px;font-weight:bold;cursor:pointer;
+}
+#output{text-align:center;margin-top:20px;display:none}
+
+/* EMPLOYEE PROFILE */
+.profile{
+  max-width:720px;margin:25px auto;
+  background:#fffaf0;border:2px solid #c9a23a;
+  border-radius:15px;overflow:hidden;
+  box-shadow:0 8px 25px #0002;
+}
+.top{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  gap:15px;padding:22px;background:white;
+  border-bottom:1px solid #e5d8bd;
+}
+.logo{width:190px;max-width:42%;height:auto}
+.employee{text-align:right}
+.employee h2{margin:0 0 8px;font-size:25px}
+.employee p{margin:0;color:#a71920;font-weight:bold}
+.details{padding:25px}
+.company{
+  text-align:center;font-family:Georgia,serif;
+  font-size:19px;font-weight:bold;line-height:1.6;
+  margin-bottom:18px;
+}
+.address{
+  text-align:center;padding:15px 5px;
+  border-top:1px solid #d9c9a8;
+  border-bottom:1px solid #d9c9a8;
+  line-height:1.7;font-size:14px;
+}
+.contacts{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:14px;margin-top:20px;
+}
+.contact{
+  display:flex;align-items:center;gap:10px;
+  background:white;border:1px solid #eadfc9;
+  padding:13px;border-radius:9px;
+  overflow-wrap:anywhere;
+}
+.contact.email{grid-column:1/-1}
+.contact span{font-size:14px}
+.contact svg{width:25px;height:25px;flex-shrink:0}
+.footer{
+  text-align:center;padding:12px;
+  color:#8b7560;font-size:11px;
+}
+@media(max-width:550px){
+  .grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .top{padding:15px}
+  .logo{width:120px}
+  .employee h2{font-size:19px}
+  .employee p{font-size:12px}
+  .details{padding:18px}
+  .company{font-size:16px}
+  .contacts{grid-template-columns:1fr}
+  .contact.email{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Haldiram's Employee QR Generator</h1>
+
+<div class="panel" id="generator">
+
+<div class="grid">
+
+<div>
+<label>Employee Name</label>
+<input id="name" placeholder="Enter employee name">
+</div>
+
+<div>
+<label>Designation</label>
+<input id="designation" placeholder="Enter designation">
+</div>
+
+<div class="full">
+<label>Company Names</label>
+<textarea id="companies">HALDIRAM SNACKS FOOD PRIVATE LIMITED
+OAM INDUSTRIES (INDIA) PVT. LTD.</textarea>
+</div>
+
+<div class="full">
+<label>Office Address</label>
+<textarea id="address" placeholder="Enter complete office address"></textarea>
+</div>
+
+<div>
+<label>UK Mobile Number</label>
+<input id="ukmobile" placeholder="+44 7442 080635">
+</div>
+
+<div>
+<label>India Mobile Number</label>
+<input id="indiamobile" placeholder="+91 75035 58557">
+</div>
+
+<div class="full">
+<label>Email Address</label>
+<input id="email" placeholder="name@haldirams.com">
+</div>
+
+<div class="full">
+<label>Hosted Profile Website URL</label>
+<input id="baseUrl" placeholder="https://username.github.io/employee-qr/">
+</div>
+
+</div>
+
+<button onclick="generateQR()">Generate QR Code</button>
+
+<div id="output">
+<h3>Employee QR Code</h3>
+<div id="qrcode"></div>
+<p><a id="profileLink" target="_blank">Open Employee Profile</a></p>
+</div>
+
+</div>
+</div>
+
+<script>
+function generateQR(){
+
+const ids=[
+'name','designation','companies','address',
+'ukmobile','indiamobile','email','baseUrl'
+];
+
+const data={};
+
+ids.forEach(id=>{
+data[id]=document.getElementById(id).value.trim();
+});
+
+if(!data.name || !data.baseUrl){
+alert('Please enter Employee Name and Hosted Profile URL.');
+return;
+}
+
+if(!/^https?:\/\//i.test(data.baseUrl)){
+alert('Please enter a valid URL starting with https://');
+return;
+}
+
+const params=new URLSearchParams();
+
+Object.keys(data).forEach(key=>{
+if(key!=='baseUrl' && data[key]){
+params.set(key,data[key]);
+}
+});
+
+const url=data.baseUrl+
+(data.baseUrl.includes('?')?'&':'?')+
+params.toString();
+
+document.getElementById('qrcode').innerHTML='';
+
+new QRCode(document.getElementById('qrcode'),{
+text:url,
+width:220,
+height:220,
+correctLevel:QRCode.CorrectLevel.H
+});
+
+const link=document.getElementById('profileLink');
+link.href=url;
+link.textContent=url;
+
+document.getElementById('output').style.display='block';
+}
+
+/* PROFILE PAGE */
+function param(key){
+return new URLSearchParams(location.search).get(key)||'';
+}
+
+function safe(value){
+return String(value).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function showProfile(){
+
+if(!param('name'))return;
+
+document.getElementById('generator').style.display='none';
+
+const company=param('companies')
+.split('\n')
+.filter(Boolean)
+.map(safe)
+.join('<br>');
+
+const uk=param('ukmobile');
+const india=param('indiamobile');
+const email=param('email');
+
+const card=document.createElement('div');
+card.className='profile';
+
+card.innerHTML=`
+
+<div class="top">
+
+<img class="logo"
+src="https://upload.wikimedia.org/wikipedia/commons/2/25/Haldiram%27s_Logo_SVG.svg"
+alt="Haldiram's Logo">
+
+<div class="employee">
+<h2>${safe(param('name'))}</h2>
+<p>${safe(param('designation'))}</p>
+</div>
+
+</div>
+
+<div class="details">
+
+<div class="company">${company}</div>
+
+<div class="address">
+${safe(param('address'))}
+</div>
+
+<div class="contacts">
+
+${uk?`
+<div class="contact">
+<svg viewBox="0 0 24 24">
+<path fill="#25D366" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.9-.1.1-.3.2-.5.1-.3-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.2-.3 0-.4.1-.5l.4-.5c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.3-.4-.5-.4h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.7 2.6 4 3.6.5.2.9.4 1.3.5.5.2 1 .2 1.4.1.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.5-.3Z"/>
+</svg>
+<span>UK ${safe(uk)}</span>
+</div>`:''}
+
+${india?`
+<div class="contact">
+<svg viewBox="0 0 24 24">
+<path fill="#a71920" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1Z"/>
+</svg>
+<span>IND ${safe(india)}</span>
+</div>`:''}
+
+${email?`
+<div class="contact email">
+<svg viewBox="0 0 24 24">
+<path fill="#a71920" d="M2 5h20v14H2V5Zm10 8L4 7v10h16V7l-8 6Zm0-2 7-4H5l7 4Z"/>
+</svg>
+<span>${safe(email)}</span>
+</div>`:''}
+
+</div>
+</div>
+
+<div class="footer">
+HALDIRAM'S • EMPLOYEE DIGITAL PROFILE
+</div>
+`;
+
+document.querySelector('.container').appendChild(card);
+}
+
+showProfile();
+</script>
+
+</body>
+</html>
