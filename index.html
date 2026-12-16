@@ -10,6 +10,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   padding:25px 12px;
@@ -17,86 +18,207 @@ body{
   background:#f3f0e9;
   color:#292321;
 }
+
 .container{max-width:850px;margin:auto}
 h1{text-align:center;color:#a71920}
+
 .panel{
-  background:white;padding:22px;border-radius:14px;
+  background:white;
+  padding:22px;
+  border-radius:14px;
   box-shadow:0 5px 20px #0001;
 }
+
 .grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:14px;
 }
+
 .full{grid-column:1/-1}
-label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+
+label{
+  display:block;
+  font-weight:bold;
+  font-size:13px;
+  margin-bottom:6px;
+}
+
 input,textarea{
-  width:100%;padding:12px;border:1px solid #ccc;
-  border-radius:7px;font-size:14px;
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:7px;
+  font-size:14px;
 }
+
 textarea{min-height:65px}
+
 button{
-  margin-top:18px;padding:13px 20px;
-  background:#a71920;color:white;border:0;
-  border-radius:7px;font-weight:bold;cursor:pointer;
+  margin-top:18px;
+  padding:13px 20px;
+  background:#a71920;
+  color:white;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
 }
-#output{text-align:center;margin-top:20px;display:none}
+
+#output{
+  text-align:center;
+  margin-top:20px;
+  display:none;
+}
+
+#qrcode{
+  display:inline-block;
+  padding:12px;
+  background:white;
+}
+
+#qrcode img{
+  max-width:100%;
+  height:auto;
+}
+
+#profileLink{
+  display:block;
+  overflow-wrap:anywhere;
+  margin:12px;
+}
 
 /* EMPLOYEE PROFILE */
+
 .profile{
-  max-width:720px;margin:25px auto;
-  background:#fffaf0;border:2px solid #c9a23a;
-  border-radius:15px;overflow:hidden;
+  max-width:720px;
+  margin:25px auto;
+  background:#fffaf0;
+  border:2px solid #c9a23a;
+  border-radius:15px;
+  overflow:hidden;
   box-shadow:0 8px 25px #0002;
 }
+
 .top{
-  display:flex;align-items:center;
+  display:flex;
+  align-items:center;
   justify-content:space-between;
-  gap:15px;padding:22px;background:white;
+  gap:15px;
+  padding:22px;
+  background:white;
   border-bottom:1px solid #e5d8bd;
 }
-.logo{width:190px;max-width:42%;height:auto}
-.employee{text-align:right}
-.employee h2{margin:0 0 8px;font-size:25px}
-.employee p{margin:0;color:#a71920;font-weight:bold}
+
+.logo{
+  width:190px;
+  max-width:42%;
+  height:auto;
+  object-fit:contain;
+}
+
+.employee{
+  flex:1;
+  text-align:center;
+}
+
+.employee h2{
+  margin:0 0 8px;
+  font-size:25px;
+}
+
+.employee p{
+  margin:0;
+  color:#a71920;
+  font-weight:bold;
+}
+
 .details{padding:25px}
+
 .company{
-  text-align:center;font-family:Georgia,serif;
-  font-size:19px;font-weight:bold;line-height:1.6;
+  text-align:center;
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:bold;
+  line-height:1.6;
   margin-bottom:18px;
 }
+
 .address{
-  text-align:center;padding:15px 5px;
+  text-align:center;
+  padding:15px 5px;
   border-top:1px solid #d9c9a8;
   border-bottom:1px solid #d9c9a8;
-  line-height:1.7;font-size:14px;
+  line-height:1.7;
+  font-size:14px;
 }
+
 .contacts{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:14px;margin-top:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:20px;
 }
+
 .contact{
-  display:flex;align-items:center;gap:10px;
-  background:white;border:1px solid #eadfc9;
-  padding:13px;border-radius:9px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:white;
+  border:1px solid #eadfc9;
+  padding:13px;
+  border-radius:9px;
+  min-width:0;
+  overflow-wrap:anywhere;
+  color:#292321;
+  text-decoration:none;
+}
+
+.contact:hover{
+  border-color:#c9a23a;
+  background:#fffdf7;
+}
+
+.contact.email{grid-column:1/-1}
+
+.contact span{
+  font-size:14px;
   overflow-wrap:anywhere;
 }
-.contact.email{grid-column:1/-1}
-.contact span{font-size:14px}
-.contact svg{width:25px;height:25px;flex-shrink:0}
-.footer{
-  text-align:center;padding:12px;
-  color:#8b7560;font-size:11px;
+
+.contact svg{
+  width:25px;
+  height:25px;
+  flex-shrink:0;
 }
+
+.footer{
+  text-align:center;
+  padding:12px;
+  color:#8b7560;
+  font-size:11px;
+}
+
+.note{
+  font-size:12px;
+  color:#655d55;
+  line-height:1.5;
+}
+
 @media(max-width:550px){
+
   .grid{grid-template-columns:1fr}
   .full{grid-column:auto}
+
   .top{padding:15px}
   .logo{width:120px}
+
   .employee h2{font-size:19px}
   .employee p{font-size:12px}
+
   .details{padding:18px}
   .company{font-size:16px}
+
   .contacts{grid-template-columns:1fr}
   .contact.email{grid-column:auto}
 }
@@ -104,9 +226,10 @@ button{
 </head>
 
 <body>
+
 <div class="container">
 
-<h1>Haldiram's Employee QR Generator</h1>
+<h1 id="generatorHeading">Haldiram's Employee QR Generator</h1>
 
 <div class="panel" id="generator">
 
@@ -134,18 +257,23 @@ OAM INDUSTRIES (INDIA) PVT. LTD.</textarea>
 </div>
 
 <div>
-<label>UK Mobile Number</label>
+<label>WhatsApp Mobile Number</label>
 <input id="ukmobile" placeholder="+44 7442 080635">
 </div>
 
 <div>
-<label>India Mobile Number</label>
+<label>Call Mobile Number</label>
 <input id="indiamobile" placeholder="+91 75035 58557">
 </div>
 
-<div class="full">
-<label>Email Address</label>
-<input id="email" placeholder="name@haldirams.com">
+<div>
+<label>Employee Email Address</label>
+<input id="email" type="email" placeholder="name@haldirams.com">
+</div>
+
+<div>
+<label>Company Email Address</label>
+<input id="companyemail" type="email" placeholder="company@haldirams.com">
 </div>
 
 <div class="full">
@@ -155,23 +283,38 @@ OAM INDUSTRIES (INDIA) PVT. LTD.</textarea>
 
 </div>
 
-<button onclick="generateQR()">Generate QR Code</button>
+<button type="button" onclick="generateQR()">Generate QR Code</button>
+
+<p class="note">
+Enter your published GitHub Pages URL. The generated QR code will open this employee's profile.
+</p>
 
 <div id="output">
 <h3>Employee QR Code</h3>
 <div id="qrcode"></div>
-<p><a id="profileLink" target="_blank">Open Employee Profile</a></p>
+<p><a id="profileLink" target="_blank" rel="noopener">Open Employee Profile</a></p>
+<button type="button" onclick="downloadQR()">Download QR Code</button>
 </div>
 
 </div>
 </div>
 
 <script>
+
+/* GENERATE QR CODE */
+
 function generateQR(){
 
 const ids=[
-'name','designation','companies','address',
-'ukmobile','indiamobile','email','baseUrl'
+'name',
+'designation',
+'companies',
+'address',
+'ukmobile',
+'indiamobile',
+'email',
+'companyemail',
+'baseUrl'
 ];
 
 const data={};
@@ -202,13 +345,16 @@ const url=data.baseUrl+
 (data.baseUrl.includes('?')?'&':'?')+
 params.toString();
 
-document.getElementById('qrcode').innerHTML='';
+const qr=document.getElementById('qrcode');
+qr.innerHTML='';
 
-new QRCode(document.getElementById('qrcode'),{
+new QRCode(qr,{
 text:url,
-width:220,
-height:220,
-correctLevel:QRCode.CorrectLevel.H
+width:500,
+height:500,
+colorDark:'#000000',
+colorLight:'#ffffff',
+correctLevel:QRCode.CorrectLevel.M
 });
 
 const link=document.getElementById('profileLink');
@@ -218,23 +364,95 @@ link.textContent=url;
 document.getElementById('output').style.display='block';
 }
 
-/* PROFILE PAGE */
+
+/* DOWNLOAD QR CODE */
+
+function downloadQR(){
+
+const img=document.querySelector('#qrcode img');
+const canvas=document.querySelector('#qrcode canvas');
+
+const source=img ? img.src :
+(canvas ? canvas.toDataURL('image/png') : null);
+
+if(!source){
+alert('Please generate the QR code first.');
+return;
+}
+
+const a=document.createElement('a');
+a.href=source;
+a.download='employee-qr-code.png';
+a.click();
+}
+
+
+/* PROFILE PAGE FUNCTIONS */
+
 function param(key){
 return new URLSearchParams(location.search).get(key)||'';
 }
 
 function safe(value){
 return String(value).replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;',
-'"':'&quot;',"'":'&#39;'
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
 }[c]));
 }
+
+
+/* WHATSAPP LINK */
+
+function whatsappLink(number){
+
+let digits=String(number).replace(/\D/g,'');
+
+/* Add India country code if number has 10 digits */
+if(digits.length===10){
+digits='91'+digits;
+}
+
+return 'https://wa.me/'+digits;
+}
+
+
+/* ICONS */
+
+function icon(type){
+
+const paths={
+
+whatsapp:`
+<path fill="#25D366" d="M20.52 3.48A11.8 11.8 0 0 0 2 17.7L.5 23.5l5.95-1.56A11.8 11.8 0 1 0 20.52 3.48ZM12 21.3a9.2 9.2 0 0 1-4.7-1.29l-.34-.2-3.52.92.94-3.43-.22-.35A9.3 9.3 0 1 1 12 21.3Zm5.1-6.96c-.28-.14-1.65-.82-1.9-.91-.26-.1-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.33.2-.61.06-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.4-1.65-1.56-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.33.42-.49.14-.16.18-.28.28-.47.09-.18.04-.35-.03-.49-.07-.14-.63-1.52-.86-2.08-.22-.54-.45-.47-.62-.48h-.53c-.18 0-.48.07-.73.35-.25.28-.96.94-.96 2.3s.99 2.67 1.13 2.85c.14.19 1.95 2.98 4.72 4.18.66.28 1.17.45 1.57.58.66.21 1.26.18 1.74.11.53-.08 1.65-.68 1.88-1.33.23-.65.23-1.21.16-1.33-.07-.12-.25-.19-.53-.33Z"/>
+`,
+
+phone:`
+<path fill="#a71920" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.32.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.26.2 2.46.57 3.58a1 1 0 0 1-.25 1.02l-2.22 2.2Z"/>
+`,
+
+mail:`
+<path fill="#a71920" d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 8L3.5 7h17L12 13Zm-9 4h18V8.4l-9 6.3-9-6.3V17Z"/>
+`
+
+};
+
+return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[type]+'</svg>';
+}
+
+
+/* DISPLAY EMPLOYEE PROFILE */
 
 function showProfile(){
 
 if(!param('name'))return;
 
+/* Hide generator heading and form on profile page */
+
 document.getElementById('generator').style.display='none';
+document.getElementById('generatorHeading').style.display='none';
 
 const company=param('companies')
 .split('\n')
@@ -245,6 +463,8 @@ const company=param('companies')
 const uk=param('ukmobile');
 const india=param('indiamobile');
 const email=param('email');
+const companyemail=param('companyemail');
+const address=param('address');
 
 const card=document.createElement('div');
 card.className='profile';
@@ -268,35 +488,53 @@ alt="Haldiram's Logo">
 
 <div class="company">${company}</div>
 
+${address?`
 <div class="address">
-${safe(param('address'))}
-</div>
+${safe(address)}
+</div>`:''}
 
 <div class="contacts">
 
 ${uk?`
-<div class="contact">
-<svg viewBox="0 0 24 24">
-<path fill="#25D366" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.9-.1.1-.3.2-.5.1-.3-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.2-.3 0-.4.1-.5l.4-.5c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.3-.4-.5-.4h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.7 2.6 4 3.6.5.2.9.4 1.3.5.5.2 1 .2 1.4.1.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.5-.3Z"/>
-</svg>
-<span>UK ${safe(uk)}</span>
-</div>`:''}
+<a class="contact"
+href="${whatsappLink(uk)}"
+target="_blank"
+rel="noopener">
+
+${icon('whatsapp')}
+<span>${safe(uk)}</span>
+
+</a>`:''}
+
 
 ${india?`
-<div class="contact">
-<svg viewBox="0 0 24 24">
-<path fill="#a71920" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1Z"/>
-</svg>
-<span>IND ${safe(india)}</span>
-</div>`:''}
+<a class="contact"
+href="tel:${safe(india.replace(/[^+\d]/g,''))}">
+
+${icon('phone')}
+<span>${safe(india)}</span>
+
+</a>`:''}
+
 
 ${email?`
-<div class="contact email">
-<svg viewBox="0 0 24 24">
-<path fill="#a71920" d="M2 5h20v14H2V5Zm10 8L4 7v10h16V7l-8 6Zm0-2 7-4H5l7 4Z"/>
-</svg>
+<a class="contact email"
+href="mailto:${safe(email)}">
+
+${icon('mail')}
 <span>${safe(email)}</span>
-</div>`:''}
+
+</a>`:''}
+
+
+${companyemail?`
+<a class="contact email"
+href="mailto:${safe(companyemail)}">
+
+${icon('mail')}
+<span>${safe(companyemail)}</span>
+
+</a>`:''}
 
 </div>
 </div>
@@ -304,12 +542,15 @@ ${email?`
 <div class="footer">
 HALDIRAM'S • EMPLOYEE DIGITAL PROFILE
 </div>
+
 `;
 
 document.querySelector('.container').appendChild(card);
+
 }
 
 showProfile();
+
 </script>
 
 </body>
