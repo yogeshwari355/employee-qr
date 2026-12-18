@@ -4,554 +4,806 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haldiram's Employee QR Profile</title>
+<title>Haldiram's Employee QR Code System</title>
 
+<!-- QR Code Library: Do not replace this script -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  padding:25px 12px;
-  font-family:Arial,sans-serif;
-  background:#f3f0e9;
-  color:#292321;
+:root {
+  --red: #e31e26;
+  --deep-red: #b5121b;
+  --gold: #b99a43;
+  --ink: #292526;
+  --muted: #6f6868;
 }
 
-.container{max-width:850px;margin:auto}
-h1{text-align:center;color:#a71920}
-
-.panel{
-  background:white;
-  padding:22px;
-  border-radius:14px;
-  box-shadow:0 5px 20px #0001;
+* {
+  box-sizing: border-box;
 }
 
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
+body {
+  margin: 0;
+  padding: 0 0 28px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: #f7f4f1;
 }
 
-.full{grid-column:1/-1}
-
-label{
-  display:block;
-  font-weight:bold;
-  font-size:13px;
-  margin-bottom:6px;
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px 30px;
 }
 
-input,textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid #ccc;
-  border-radius:7px;
-  font-size:14px;
+/* RED BRAND HEADER */
+
+.brand-banner {
+  background: var(--red);
+  color: white;
+  text-align: center;
+  padding: 28px 18px 78px;
+  border-radius: 0 0 58px 58px;
 }
 
-textarea{min-height:65px}
-
-button{
-  margin-top:18px;
-  padding:13px 20px;
-  background:#a71920;
-  color:white;
-  border:0;
-  border-radius:7px;
-  font-weight:bold;
-  cursor:pointer;
+.brand-banner .tagline {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(19px, 3vw, 29px);
+  font-weight: bold;
 }
 
-#output{
-  text-align:center;
-  margin-top:20px;
-  display:none;
+.brand-banner .subtagline {
+  margin: 5px 0 0;
+  font-family: Georgia, serif;
+  font-size: clamp(14px, 2.4vw, 21px);
 }
 
-#qrcode{
-  display:inline-block;
-  padding:12px;
-  background:white;
+/* LOGO - USE YOUR LOCAL logo.jpeg */
+
+.logo-oval,
+.profile-logo {
+  width: 250px;
+  height: 145px;
+  margin: -68px auto 0;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
 }
 
-#qrcode img{
-  max-width:100%;
-  height:auto;
+.logo-oval img,
+.profile-logo img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  mix-blend-mode: multiply;
 }
 
-#profileLink{
-  display:block;
-  overflow-wrap:anywhere;
-  margin:12px;
+/* GENERATOR PAGE */
+
+.page-title {
+  text-align: center;
+  margin: 18px 0 5px;
+  color: var(--deep-red);
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 34px);
 }
 
-/* EMPLOYEE PROFILE */
-
-.profile{
-  max-width:720px;
-  margin:25px auto;
-  background:#fffaf0;
-  border:2px solid #c9a23a;
-  border-radius:15px;
-  overflow:hidden;
-  box-shadow:0 8px 25px #0002;
+.page-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin: 0 0 24px;
+  font-size: 14px;
 }
 
-.top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  padding:22px;
-  background:white;
-  border-bottom:1px solid #e5d8bd;
+.panel {
+  max-width: 820px;
+  margin: 0 auto;
+  background: white;
+  padding: 26px;
+  border: 1px solid #eadfda;
+  border-top: 5px solid var(--red);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px #4b1a1a12;
 }
 
-.logo{
-  width:190px;
-  max-width:42%;
-  height:auto;
-  object-fit:contain;
+.section-heading {
+  color: var(--deep-red);
+  font-family: Georgia, serif;
+  font-size: 21px;
+  margin: 0 0 18px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #eadfda;
 }
 
-.employee{
-  flex:1;
-  text-align:center;
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
 }
 
-.employee h2{
-  margin:0 0 8px;
-  font-size:25px;
+.full {
+  grid-column: 1 / -1;
 }
 
-.employee p{
-  margin:0;
-  color:#a71920;
-  font-weight:bold;
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 7px;
+  color: #4b4141;
 }
 
-.details{padding:25px}
-
-.company{
-  text-align:center;
-  font-family:Georgia,serif;
-  font-size:19px;
-  font-weight:bold;
-  line-height:1.6;
-  margin-bottom:18px;
+input,
+textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9ceca;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fffdfc;
+  color: var(--ink);
+  font-family: inherit;
 }
 
-.address{
-  text-align:center;
-  padding:15px 5px;
-  border-top:1px solid #d9c9a8;
-  border-bottom:1px solid #d9c9a8;
-  line-height:1.7;
-  font-size:14px;
+input:focus,
+textarea:focus {
+  outline: 2px solid #e31e2633;
+  border-color: var(--red);
 }
 
-.contacts{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  margin-top:20px;
+textarea {
+  min-height: 72px;
+  resize: vertical;
 }
 
-.contact{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  background:white;
-  border:1px solid #eadfc9;
-  padding:13px;
-  border-radius:9px;
-  min-width:0;
-  overflow-wrap:anywhere;
-  color:#292321;
-  text-decoration:none;
+button {
+  margin-top: 19px;
+  padding: 14px 22px;
+  background: var(--red);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px #b5121b25;
 }
 
-.contact:hover{
-  border-color:#c9a23a;
-  background:#fffdf7;
+button:hover {
+  background: var(--deep-red);
 }
 
-.contact.email{grid-column:1/-1}
-
-.contact span{
-  font-size:14px;
-  overflow-wrap:anywhere;
+.primary-button {
+  width: 100%;
 }
 
-.contact svg{
-  width:25px;
-  height:25px;
-  flex-shrink:0;
+.note {
+  font-size: 12px;
+  color: #746b68;
+  line-height: 1.55;
+  margin: 13px 0 0;
 }
 
-.footer{
-  text-align:center;
-  padding:12px;
-  color:#8b7560;
-  font-size:11px;
+/* QR CODE OUTPUT */
+
+#output {
+  text-align: center;
+  margin-top: 24px;
+  display: none;
+  padding-top: 20px;
+  border-top: 1px solid #eee2de;
 }
 
-.note{
-  font-size:12px;
-  color:#655d55;
-  line-height:1.5;
+#output h3 {
+  color: var(--deep-red);
+  font-family: Georgia, serif;
 }
 
-@media(max-width:550px){
+#qrcode {
+  display: inline-block;
+  padding: 14px;
+  background: white;
+  border: 1px solid #e6d9d4;
+  border-radius: 10px;
+}
 
-  .grid{grid-template-columns:1fr}
-  .full{grid-column:auto}
+#qrcode img {
+  max-width: 100%;
+  height: auto;
+}
 
-  .top{padding:15px}
-  .logo{width:120px}
+#profileLink {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 12px;
+  color: var(--deep-red);
+}
 
-  .employee h2{font-size:19px}
-  .employee p{font-size:12px}
+/* EMPLOYEE PROFILE AFTER QR SCAN */
 
-  .details{padding:18px}
-  .company{font-size:16px}
+.profile {
+  max-width: 760px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 0 0 18px 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px #4b1a1a18;
+}
 
-  .contacts{grid-template-columns:1fr}
-  .contact.email{grid-column:auto}
+.profile-banner {
+  background: var(--red);
+  color: white;
+  text-align: center;
+  padding: 24px 16px 78px;
+  border-radius: 0 0 55px 55px;
+}
+
+.profile-banner .tagline {
+  margin: 0;
+  font: bold clamp(18px, 3vw, 27px) Georgia, serif;
+}
+
+.profile-banner .subtagline {
+  margin: 5px 0 0;
+  font: clamp(13px, 2.3vw, 19px) Georgia, serif;
+}
+
+/* EMPLOYEE NAME AND DESIGNATION */
+
+.employee {
+  text-align: center;
+  padding: 20px 18px 17px;
+}
+
+.employee h2 {
+  margin: 0 0 7px;
+  font: clamp(27px, 4.5vw, 39px) Georgia, serif;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+.employee p {
+  margin: 0;
+  color: #777;
+  font: 22px Georgia, serif;
+}
+
+/* COMPANY AND ADDRESS */
+
+.details {
+  padding: 10px 34px 28px;
+}
+
+.company {
+  text-align: center;
+  color: var(--deep-red);
+  font: bold 19px/1.5 Georgia, serif;
+  margin: 0 auto 18px;
+}
+
+.address {
+  text-align: center;
+  padding: 16px 8px;
+  border-top: 1px solid #cfc7c3;
+  border-bottom: 1px solid #cfc7c3;
+  line-height: 1.7;
+  font-size: 14px;
+  color: #514b49;
+  white-space: pre-line;
+}
+
+/* CONTACT DETAILS */
+
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 24px auto 0;
+  max-width: 640px;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: white;
+  border: 1px solid #e0d9d6;
+  padding: 17px 24px;
+  border-radius: 17px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #393333;
+  text-decoration: none;
+  box-shadow: 0 2px 5px #00000005;
+}
+
+.contact:hover {
+  border-color: var(--gold);
+  background: #fffdf9;
+}
+
+.contact span {
+  font: clamp(16px, 3vw, 25px) Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+.contact svg {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+}
+
+.contact.website {
+  grid-column: 1 / -1;
+}
+
+/* RED FOOTER */
+
+.footer {
+  margin-top: 28px;
+  background: var(--red);
+  color: white;
+  text-align: center;
+  padding: 24px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: .2px;
+}
+
+.footer .social-line {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px) {
+
+  .container {
+    padding: 0 10px 22px;
+  }
+
+  .brand-banner {
+    padding: 24px 12px 70px;
+    border-radius: 0 0 42px 42px;
+  }
+
+  .logo-oval,
+  .profile-logo {
+    width: 220px;
+    height: 130px;
+    margin-top: -62px;
+  }
+
+  .panel {
+    padding: 19px 15px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  .details {
+    padding: 8px 17px 22px;
+  }
+
+  .company {
+    font-size: 16px;
+  }
+
+  .employee p {
+    font-size: 19px;
+  }
+
+  .contact {
+    padding: 15px 17px;
+    gap: 14px;
+  }
+
+  .contact svg {
+    width: 26px;
+    height: 26px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- GENERATOR PAGE HEADER -->
 
-<h1 id="generatorHeading">Haldiram's Employee QR Generator</h1>
-
-<div class="panel" id="generator">
-
-<div class="grid">
-
-<div>
-<label>Employee Name</label>
-<input id="name" placeholder="Enter employee name">
+<div class="brand-banner" id="generatorBanner">
+  <p class="tagline">INDIA'S MOST TRUSTED BRAND</p>
+  <p class="subtagline">Making India's Favourite Sweet Since 1937</p>
 </div>
 
-<div>
-<label>Designation</label>
-<input id="designation" placeholder="Enter designation">
-</div>
+<div class="container" id="generatorContainer">
 
-<div class="full">
-<label>Company Names</label>
-<textarea id="companies">HALDIRAM SNACKS FOOD PRIVATE LIMITED
+  <!-- LOCAL HALDIRAM'S LOGO -->
+  <div class="logo-oval">
+    <img src="logo.png" alt="Haldiram's Logo">
+  </div>
+
+  <h1 class="page-title" id="generatorHeading">
+    Haldiram's Employee QR Generator
+  </h1>
+
+  <p class="page-subtitle">
+    Employee Digital Identity &amp; QR Code Management
+  </p>
+
+  <!-- EMPLOYEE FORM -->
+
+  <div class="panel" id="generator">
+
+    <h2 class="section-heading">Employee Information</h2>
+
+    <div class="grid">
+
+      <div>
+        <label for="name">Employee Name</label>
+        <input id="name" placeholder="Enter employee name">
+      </div>
+
+      <div>
+        <label for="designation">Designation</label>
+        <input id="designation" placeholder="Enter designation">
+      </div>
+
+      <div class="full">
+        <label for="companies">Company Names</label>
+        <textarea id="companies">HALDIRAM SNACKS FOOD PRIVATE LIMITED
 OAM INDUSTRIES (INDIA) PVT. LTD.</textarea>
-</div>
+      </div>
 
-<div class="full">
-<label>Office Address</label>
-<textarea id="address" placeholder="Enter complete office address"></textarea>
-</div>
+      <div class="full">
+        <label for="address">Office Address</label>
+        <textarea id="address" placeholder="Enter complete office address"></textarea>
+      </div>
 
-<div>
-<label>WhatsApp Mobile Number</label>
-<input id="ukmobile" placeholder="+44 7442 080635">
-</div>
+      <div>
+        <label for="ukmobile">WhatsApp Mobile Number</label>
+        <input id="ukmobile" placeholder="+91 12345 12345">
+      </div>
 
-<div>
-<label>Call Mobile Number</label>
-<input id="indiamobile" placeholder="+91 75035 58557">
-</div>
+      <div>
+        <label for="indiamobile">Call Mobile Number</label>
+        <input id="indiamobile" placeholder="+91 12345 12345">
+      </div>
 
-<div>
-<label>Employee Email Address</label>
-<input id="email" type="email" placeholder="name@haldirams.com">
-</div>
+      <div>
+        <label for="email">Employee Email Address</label>
+        <input id="email" type="email" placeholder="name@haldirams.com">
+      </div>
 
-<div>
-<label>Company Email Address</label>
-<input id="companyemail" type="email" placeholder="company@haldirams.com">
-</div>
+      <div>
+        <label for="companyemail">Company Email Address</label>
+        <input id="companyemail" type="email" placeholder="company@haldirams.com">
+      </div>
 
-<div class="full">
-<label>Hosted Profile Website URL</label>
-<input id="baseUrl" placeholder="https://username.github.io/employee-qr/">
-</div>
+      <div class="full">
+        <label for="baseUrl">Hosted Profile Website URL</label>
+        <input id="baseUrl" placeholder="https://username.github.io/employee-qr/">
+      </div>
 
-</div>
+    </div>
 
-<button type="button" onclick="generateQR()">Generate QR Code</button>
+    <button class="primary-button" type="button" onclick="generateQR()">
+      Generate Employee QR Code
+    </button>
 
-<p class="note">
-Enter your published GitHub Pages URL. The generated QR code will open this employee's profile.
-</p>
+    <p class="note">
+      Enter your published GitHub Pages URL. The generated QR code
+      will open this employee's branded digital profile.
+    </p>
 
-<div id="output">
-<h3>Employee QR Code</h3>
-<div id="qrcode"></div>
-<p><a id="profileLink" target="_blank" rel="noopener">Open Employee Profile</a></p>
-<button type="button" onclick="downloadQR()">Download QR Code</button>
-</div>
+    <div id="output">
+      <h3>Employee QR Code</h3>
 
-</div>
+      <div id="qrcode"></div>
+
+      <p>
+        <a id="profileLink" target="_blank" rel="noopener">
+          Open Employee Profile
+        </a>
+      </p>
+
+      <button type="button" onclick="downloadQR()">
+        Download QR Code
+      </button>
+    </div>
+
+  </div>
 </div>
 
 <script>
 
-/* GENERATE QR CODE */
+/* GENERATE EMPLOYEE QR CODE */
 
-function generateQR(){
+function generateQR() {
 
-const ids=[
-'name',
-'designation',
-'companies',
-'address',
-'ukmobile',
-'indiamobile',
-'email',
-'companyemail',
-'baseUrl'
-];
+  const ids = [
+    'name',
+    'designation',
+    'companies',
+    'address',
+    'ukmobile',
+    'indiamobile',
+    'email',
+    'companyemail',
+    'baseUrl'
+  ];
 
-const data={};
+  const data = {};
 
-ids.forEach(id=>{
-data[id]=document.getElementById(id).value.trim();
-});
+  ids.forEach(id => {
+    data[id] = document.getElementById(id).value.trim();
+  });
 
-if(!data.name || !data.baseUrl){
-alert('Please enter Employee Name and Hosted Profile URL.');
-return;
-}
+  if (!data.name || !data.baseUrl) {
+    alert('Please enter Employee Name and Hosted Profile URL.');
+    return;
+  }
 
-if(!/^https?:\/\//i.test(data.baseUrl)){
-alert('Please enter a valid URL starting with https://');
-return;
-}
+  if (!/^https?:\/\//i.test(data.baseUrl)) {
+    alert('Please enter a valid URL starting with https://');
+    return;
+  }
 
-const params=new URLSearchParams();
+  const params = new URLSearchParams();
 
-Object.keys(data).forEach(key=>{
-if(key!=='baseUrl' && data[key]){
-params.set(key,data[key]);
-}
-});
+  Object.keys(data).forEach(key => {
+    if (key !== 'baseUrl' && data[key]) {
+      params.set(key, data[key]);
+    }
+  });
 
-const url=data.baseUrl+
-(data.baseUrl.includes('?')?'&':'?')+
-params.toString();
+  const base = data.baseUrl.replace(/\/?$/, '/');
+  const url = base + '?' + params.toString();
 
-const qr=document.getElementById('qrcode');
-qr.innerHTML='';
+  const qr = document.getElementById('qrcode');
+  qr.innerHTML = '';
 
-new QRCode(qr,{
-text:url,
-width:500,
-height:500,
-colorDark:'#000000',
-colorLight:'#ffffff',
-correctLevel:QRCode.CorrectLevel.M
-});
+  new QRCode(qr, {
+    text: url,
+    width: 500,
+    height: 500,
+    colorDark: '#000000',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
 
-const link=document.getElementById('profileLink');
-link.href=url;
-link.textContent=url;
+  const link = document.getElementById('profileLink');
+  link.href = url;
+  link.textContent = url;
 
-document.getElementById('output').style.display='block';
+  document.getElementById('output').style.display = 'block';
 }
 
 
 /* DOWNLOAD QR CODE */
 
-function downloadQR(){
+function downloadQR() {
 
-const img=document.querySelector('#qrcode img');
-const canvas=document.querySelector('#qrcode canvas');
+  const img = document.querySelector('#qrcode img');
+  const canvas = document.querySelector('#qrcode canvas');
 
-const source=img ? img.src :
-(canvas ? canvas.toDataURL('image/png') : null);
+  const source = img
+    ? img.src
+    : (canvas ? canvas.toDataURL('image/png') : null);
 
-if(!source){
-alert('Please generate the QR code first.');
-return;
+  if (!source) {
+    alert('Please generate the QR code first.');
+    return;
+  }
+
+  const a = document.createElement('a');
+  a.href = source;
+  a.download = 'haldirams-employee-qr.png';
+  a.click();
 }
 
-const a=document.createElement('a');
-a.href=source;
-a.download='employee-qr-code.png';
-a.click();
+
+/* READ EMPLOYEE DETAILS FROM QR URL */
+
+function param(key) {
+  return new URLSearchParams(location.search).get(key) || '';
 }
 
 
-/* PROFILE PAGE FUNCTIONS */
+/* HTML SAFETY */
 
-function param(key){
-return new URLSearchParams(location.search).get(key)||'';
-}
-
-function safe(value){
-return String(value).replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
+function safe(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
 }
 
 
 /* WHATSAPP LINK */
 
-function whatsappLink(number){
+function whatsappLink(number) {
 
-let digits=String(number).replace(/\D/g,'');
+  let digits = String(number).replace(/\D/g, '');
 
-/* Add India country code if number has 10 digits */
-if(digits.length===10){
-digits='91'+digits;
-}
+  if (digits.length === 10) {
+    digits = '91' + digits;
+  }
 
-return 'https://wa.me/'+digits;
-}
-
-
-/* ICONS */
-
-function icon(type){
-
-const paths={
-
-whatsapp:`
-<path fill="#25D366" d="M20.52 3.48A11.8 11.8 0 0 0 2 17.7L.5 23.5l5.95-1.56A11.8 11.8 0 1 0 20.52 3.48ZM12 21.3a9.2 9.2 0 0 1-4.7-1.29l-.34-.2-3.52.92.94-3.43-.22-.35A9.3 9.3 0 1 1 12 21.3Zm5.1-6.96c-.28-.14-1.65-.82-1.9-.91-.26-.1-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.33.2-.61.06-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.4-1.65-1.56-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.33.42-.49.14-.16.18-.28.28-.47.09-.18.04-.35-.03-.49-.07-.14-.63-1.52-.86-2.08-.22-.54-.45-.47-.62-.48h-.53c-.18 0-.48.07-.73.35-.25.28-.96.94-.96 2.3s.99 2.67 1.13 2.85c.14.19 1.95 2.98 4.72 4.18.66.28 1.17.45 1.57.58.66.21 1.26.18 1.74.11.53-.08 1.65-.68 1.88-1.33.23-.65.23-1.21.16-1.33-.07-.12-.25-.19-.53-.33Z"/>
-`,
-
-phone:`
-<path fill="#a71920" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.32.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.26.2 2.46.57 3.58a1 1 0 0 1-.25 1.02l-2.22 2.2Z"/>
-`,
-
-mail:`
-<path fill="#a71920" d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 8L3.5 7h17L12 13Zm-9 4h18V8.4l-9 6.3-9-6.3V17Z"/>
-`
-
-};
-
-return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[type]+'</svg>';
+  return 'https://wa.me/' + digits;
 }
 
 
-/* DISPLAY EMPLOYEE PROFILE */
+/* CONTACT ICONS */
 
-function showProfile(){
+function icon(type) {
 
-if(!param('name'))return;
+  const paths = {
 
-/* Hide generator heading and form on profile page */
+    whatsapp: '<path fill="#b5121b" d="M20.52 3.48A11.8 11.8 0 0 0 2 17.7L.5 23.5l5.95-1.56A11.8 11.8 0 1 0 20.52 3.48ZM12 21.3a9.2 9.2 0 0 1-4.7-1.29l-.34-.2-3.52.92.94-3.43-.22-.35A9.3 9.3 0 1 1 12 21.3Zm5.1-6.96c-.28-.14-1.65-.82-1.9-.91-.26-.1-.44-.14-.63.14-.18.28-.72.91-.88 1.1-.16.18-.33.2-.61.06-.28-.14-1.18-.44-2.25-1.4-.83-.74-1.4-1.65-1.56-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.33.42-.49.14-.16.18-.28.28-.47.09-.18.04-.35-.03-.49-.07-.14-.63-1.52-.86-2.08-.22-.54-.45-.47-.62-.48h-.53c-.18 0-.48.07-.73.35-.25.28-.96.94-.96 2.3s.99 2.67 1.13 2.85c.14.19 1.95 2.98 4.72 4.18.66.28 1.17.45 1.57.58.66.21 1.26.18 1.74.11.53-.08 1.65-.68 1.88-1.33.23-.65.23-1.21.16-1.33-.07-.12-.25-.19-.53-.33Z"/>',
 
-document.getElementById('generator').style.display='none';
-document.getElementById('generatorHeading').style.display='none';
+    phone: '<path fill="#b5121b" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.32.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.26.2 2.46.57 3.58a1 1 0 0 1-.25 1.02l-2.22 2.2Z"/>',
 
-const company=param('companies')
-.split('\n')
-.filter(Boolean)
-.map(safe)
-.join('<br>');
+    mail: '<path fill="#b5121b" d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 8L3.5 7h17L12 13Zm-9 4h18V8.4l-9 6.3-9-6.3V17Z"/>',
 
-const uk=param('ukmobile');
-const india=param('indiamobile');
-const email=param('email');
-const companyemail=param('companyemail');
-const address=param('address');
+    web: '<circle cx="12" cy="12" r="9" fill="none" stroke="#b5121b" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#b5121b" stroke-width="1.5"/>'
 
-const card=document.createElement('div');
-card.className='profile';
+  };
 
-card.innerHTML=`
-
-<div class="top">
-
-<img class="logo"
-src="https://upload.wikimedia.org/wikipedia/commons/2/25/Haldiram%27s_Logo_SVG.svg"
-alt="Haldiram's Logo">
-
-<div class="employee">
-<h2>${safe(param('name'))}</h2>
-<p>${safe(param('designation'))}</p>
-</div>
-
-</div>
-
-<div class="details">
-
-<div class="company">${company}</div>
-
-${address?`
-<div class="address">
-${safe(address)}
-</div>`:''}
-
-<div class="contacts">
-
-${uk?`
-<a class="contact"
-href="${whatsappLink(uk)}"
-target="_blank"
-rel="noopener">
-
-${icon('whatsapp')}
-<span>${safe(uk)}</span>
-
-</a>`:''}
-
-
-${india?`
-<a class="contact"
-href="tel:${safe(india.replace(/[^+\d]/g,''))}">
-
-${icon('phone')}
-<span>${safe(india)}</span>
-
-</a>`:''}
-
-
-${email?`
-<a class="contact email"
-href="mailto:${safe(email)}">
-
-${icon('mail')}
-<span>${safe(email)}</span>
-
-</a>`:''}
-
-
-${companyemail?`
-<a class="contact email"
-href="mailto:${safe(companyemail)}">
-
-${icon('mail')}
-<span>${safe(companyemail)}</span>
-
-</a>`:''}
-
-</div>
-</div>
-
-<div class="footer">
-HALDIRAM'S • EMPLOYEE DIGITAL PROFILE
-</div>
-
-`;
-
-document.querySelector('.container').appendChild(card);
-
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    paths[type] + '</svg>';
 }
+
+
+/* DISPLAY EMPLOYEE PROFILE AFTER QR SCAN */
+
+function showProfile() {
+
+  if (!param('name')) return;
+
+  /* Hide QR generator page after scan */
+
+  document.getElementById('generatorBanner').style.display = 'none';
+  document.getElementById('generatorContainer').style.display = 'none';
+
+  const company = param('companies')
+    .split('\n')
+    .filter(Boolean)
+    .map(safe)
+    .join('<br>');
+
+  const uk = param('ukmobile');
+  const india = param('indiamobile');
+  const email = param('email');
+  const companyemail = param('companyemail');
+  const address = param('address');
+
+  const card = document.createElement('main');
+  card.className = 'profile';
+
+  card.innerHTML = `
+
+    <!-- PROFILE RED HEADER -->
+
+    <div class="profile-banner">
+      <p class="tagline">INDIA'S MOST TRUSTED BRAND</p>
+      <p class="subtagline">
+        Making India's Favourite Sweet Since 1937
+      </p>
+    </div>
+
+    <!-- SAME LOCAL HALDIRAM'S LOGO -->
+
+    <div class="profile-logo">
+      <img src="logo.png" alt="Haldiram's Logo">
+    </div>
+
+    <!-- EMPLOYEE DETAILS -->
+
+    <div class="employee">
+      <h2>${safe(param('name'))}</h2>
+      <p>${safe(param('designation'))}</p>
+    </div>
+
+    <div class="details">
+
+      <div class="company">${company}</div>
+
+      ${address ? `
+        <div class="address">
+          ${safe(address)}
+        </div>
+      ` : ''}
+
+      <!-- CONTACT DETAILS -->
+
+      <div class="contacts">
+
+        ${uk ? `
+          <a class="contact"
+             href="${whatsappLink(uk)}"
+             target="_blank"
+             rel="noopener">
+            ${icon('whatsapp')}
+            <span>${safe(uk)}</span>
+          </a>
+        ` : ''}
+
+        ${india ? `
+          <a class="contact"
+             href="tel:${safe(india.replace(/[^+\\d]/g, ''))}">
+            ${icon('phone')}
+            <span>${safe(india)}</span>
+          </a>
+        ` : ''}
+
+        ${email ? `
+          <a class="contact"
+             href="mailto:${encodeURIComponent(email)}">
+            ${icon('mail')}
+            <span>${safe(email)}</span>
+          </a>
+        ` : ''}
+
+        ${companyemail ? `
+          <a class="contact"
+             href="mailto:${encodeURIComponent(companyemail)}">
+            ${icon('mail')}
+            <span>${safe(companyemail)}</span>
+          </a>
+        ` : ''}
+
+        <a class="contact website"
+           href="https://www.haldirams.com/"
+           target="_blank"
+           rel="noopener">
+          ${icon('web')}
+          <span>www.haldirams.com</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- PROFILE FOOTER -->
+
+    <div class="footer">
+      HALDIRAM'S • EMPLOYEE DIGITAL PROFILE
+      <div class="social-line">
+        A trusted name since 1937
+      </div>
+    </div>
+
+  `;
+
+  document.body.appendChild(card);
+}
+
+
+/* RUN PROFILE CHECK */
 
 showProfile();
 
 </script>
-
 </body>
 </html>
