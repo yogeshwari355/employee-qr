@@ -678,6 +678,7 @@ function icon(type) {
 
 /* DISPLAY EMPLOYEE PROFILE AFTER QR SCAN */
 
+
 function showProfile() {
 
   if (!param('name')) return;
@@ -696,7 +697,6 @@ function showProfile() {
   const uk = param('ukmobile');
   const india = param('indiamobile');
   const email = param('email');
-  const companyemail = param('companyemail');
   const address = param('address');
 
   const card = document.createElement('main');
@@ -713,7 +713,7 @@ function showProfile() {
       </p>
     </div>
 
-    <!-- SAME LOCAL HALDIRAM'S LOGO -->
+    <!-- HALDIRAM'S LOGO -->
 
     <div class="profile-logo">
       <img src="logo.png" alt="Haldiram's Logo">
@@ -742,10 +742,8 @@ function showProfile() {
 
         ${uk ? `
           <a class="contact"
-             href="${whatsappLink(uk)}"
-             target="_blank"
-             rel="noopener">
-            ${icon('whatsapp')}
+             href="tel:${safe(uk.replace(/[^+\\d]/g, ''))}">
+            ${icon('phone')}
             <span>${safe(uk)}</span>
           </a>
         ` : ''}
@@ -763,14 +761,6 @@ function showProfile() {
              href="mailto:${encodeURIComponent(email)}">
             ${icon('mail')}
             <span>${safe(email)}</span>
-          </a>
-        ` : ''}
-
-        ${companyemail ? `
-          <a class="contact"
-             href="mailto:${encodeURIComponent(companyemail)}">
-            ${icon('mail')}
-            <span>${safe(companyemail)}</span>
           </a>
         ` : ''}
 
